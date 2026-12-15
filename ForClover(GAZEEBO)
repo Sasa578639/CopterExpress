@@ -11,7 +11,7 @@ bridge = CvBridge()
 def detect():
     msg = rospy.wait_for_message("main_camera/image_raw", Image, timeout=1)
     img_msg = bridge.imgmsg_tocv2(msg, "bgr8")
-    , imencode = cv2.imencode(".jpg", img_msg)
+    _,imencode = cv2.imencode(".jpg", img_msg)
 
     results = requests.post(
         "http://172.18.0.1:5000/detect",
